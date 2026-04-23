@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yang Azzollini</title>
+<meta name="description" content="Statistical methods for multivariate processes observed on asynchronous grids. DPhil, University of Oxford. Machine-verified proofs in Lean 4.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header>
+<h1>Yang Azzollini</h1>
+<p class="subtitle"><span class="affiliation">DPhil, University of Oxford</span> &middot; <a href="mailto:yang.maths@gmail.com">yang.maths@gmail.com</a> &middot; <a href="https://github.com/ChubbyFaceEuler">GitHub</a></p>
+</header>
+
+<section id="about">
+<p>I work on statistical methods for multivariate processes observed on asynchronous grids &mdash; the kind of problem that shows up in autonomous driving, production ML telemetry, medical monitoring, and high-frequency finance. Concretely: two univariate processes, each observed on its own irregular timestamp grid, and the task is to estimate their covariance.</p>
+<p>In my DPhil thesis I worked out the exact finite-sample variance for a family of covariance estimators on asynchronous data. Peter Clifford and Brian Ripley supervised the work. In 2026 I proved that the class is optimal in a strong sense, and formalised the proofs in Lean 4 with Mathlib.</p>
+</section>
+
+<section id="research">
+<h2>Research</h2>
+
+<div class="item">
+<h3>2026 paper (in preparation)</h3>
+<p><em>Optimal weighted Zhou&ndash;Hayashi&ndash;Yoshida estimators for asynchronous covariance.</em> Extends the 2016 thesis to the full-variance optimality problem for general &rho;&sup2;, with a two-step plug-in construction and a Cram&eacute;r&ndash;Rao efficiency statement at &rho;=0. Target venue: <em>Journal of Financial Econometrics</em>.</p>
+<p class="links"><a href="theorems_summary.pdf">Theorems summary (2&nbsp;pp)</a> &middot; <a href="thesis_overview_2026_v12.pdf">Retrospective overview (8&nbsp;pp)</a></p>
+</div>
+
+<div class="item">
+<h3>Lean 4 formalisation</h3>
+<p>Five Lean modules, zero <code>sorry</code>s. The thesis&rsquo;s Theorem&nbsp;5.1 (exact variance of the extended-ZHY class) and the 2026 Theorems&nbsp;2&ndash;4 are machine-verified.</p>
+<p class="links"><a href="https://github.com/ChubbyFaceEuler/Paper_2026">github.com/ChubbyFaceEuler/Paper_2026</a></p>
+</div>
+
+<div class="item">
+<h3>2016 DPhil thesis</h3>
+<p><em>Correlation methods in the statistical analysis of financial trading data.</em> University of Oxford. The thesis established the exact finite-sample variance of the extended Zhou&ndash;Hayashi&ndash;Yoshida estimator class, completing a finite-sample result that the asymptotic literature had left open.</p>
+<p class="links"><a href="https://ora.ox.ac.uk/objects/uuid:e0279f41-c83f-4514-bb69-f49bb4159822">Oxford Research Archive</a></p>
+</div>
+</section>
+
+<section id="education">
+<h2>Education</h2>
+<p>BA in Mathematics and Computer Science, St Hugh's College, University of Oxford.</p>
+<p>MSc in Applied Statistics, St Hugh's College, University of Oxford. Supervisor: Brian Ripley.</p>
+<p>DPhil in Statistics, Lady Margaret Hall, University of Oxford. Supervisors: Peter Clifford and Brian Ripley.</p>
+</section>
+
+<section id="background">
+<h2>Background</h2>
+<p>I stumbled upon these problems on a trading desk at a top investment bank, which also sponsored my research. Volatility, asynchronous correlation, and lead-lag looked like three different questions at the time; they turned out to share the same mathematical structure, and that structure has been worth decades of work. I currently live in Silicon Valley, still working on problems that no one really understands yet.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p><a href="mailto:yang.maths@gmail.com">yang.maths@gmail.com</a></p>
+</section>
+
+</main>
+</body>
+</html>
