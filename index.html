@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yang Azzollini</title>
-<meta name="description" content="Statistical methods for multivariate processes observed on asynchronous grids. DPhil, University of Oxford. Machine-verified proofs in Lean 4.">
+<meta name="description" content="Honest, finite-sample uncertainty quantification for multivariate processes observed on asynchronous grids. DPhil, University of Oxford. Machine-verified proofs in Lean 4.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,46 +16,51 @@
 </header>
 
 <section id="about">
-<p>I work on statistical methods for multivariate processes observed on asynchronous grids &mdash; the kind of problem that shows up in autonomous driving, production ML telemetry, medical monitoring, and high-frequency finance. Concretely: two univariate processes, each observed on its own irregular timestamp grid, and the task is to estimate their covariance.</p>
-<p>In my DPhil thesis I worked out the exact finite-sample variance for a family of covariance estimators on asynchronous data. Peter Clifford and Brian Ripley supervised the work. In 2026 I proved that the class is optimal in a strong sense, and formalised the proofs in Lean 4 with Mathlib.</p>
+<p>I work on honest, finite-sample uncertainty quantification for multivariate processes observed on asynchronous grids — the problem of giving a calibrated variance bound for a joint estimate when the data sources report on irregular, source-specific schedules. The setting arises wherever heterogeneous streams of measurement need to be combined under a rigorous reliability claim: autonomous-vehicle sensor fusion, longitudinal medical monitoring, production ML telemetry, high-frequency financial econometrics. The central commitment is that the bound should hold for the realised sampling pattern, in finite samples, without distributional assumptions on the timestamp-generating process.</p>
+</section>
+
+<section id="current-direction">
+<h2>Current direction</h2>
+<p>The 2016 thesis worked out the exact finite-sample variance of a covariance estimator on asynchronously-sampled bivariate data. The 2026 paper extends this to a best-linear-unbiased optimality statement with closed-form weights, a Cram&eacute;r–Rao identity at the independence point, and a two-step feasible construction whose plug-in penalty is bounded by a value-function envelope argument. The central theorems are mechanically verified in Lean 4 — a small structural axiomatisation captures the cross-product moment relations needed for the variance decomposition, and the algebraic content of the BLUE result is then verified by the Lean kernel.</p>
+<p>The next direction is to extend the framework from bivariate to multipartite — multiple heterogeneous streams on a single system, of the kind that arise in sensor fusion or in longitudinal multi-instrument clinical data. The mathematical structure generalises; the open work is in the multipartite Lean development, the empirical demonstrations on non-financial data, and a methodology paper on the structural-axiomatisation pattern as a general technique for machine-verified finite-sample statistics. I'm also writing a book-length treatment of the bivariate framework, currently in advanced draft.</p>
 </section>
 
 <section id="research">
 <h2>Research</h2>
 
 <div class="item">
-<h3>2026 paper (in preparation)</h3>
-<p><em>Optimal weighted Zhou&ndash;Hayashi&ndash;Yoshida estimators for asynchronous covariance.</em> Extends the 2016 thesis to the full-variance optimality problem for general &rho;&sup2;, with a two-step plug-in construction and a Cram&eacute;r&ndash;Rao efficiency statement at &rho;=0. Target venue: <em>Journal of Financial Econometrics</em>.</p>
-<p class="links"><a href="theorems_summary.pdf">Theorems summary (2&nbsp;pp)</a> &middot; <a href="thesis_overview_2026_v12.pdf">Retrospective overview (8&nbsp;pp)</a></p>
-</div>
-
-<div class="item">
 <h3>Lean 4 formalisation</h3>
-<p>Five Lean modules, zero <code>sorry</code>s. The thesis&rsquo;s Theorem&nbsp;5.1 (exact variance of the extended-ZHY class) and the 2026 Theorems&nbsp;2&ndash;4 are machine-verified.</p>
+<p>The five central theorems of the 2026 paper — the variance decomposition for asynchronously-observed cross-products, the Cauchy–Schwarz lower bound on the diagonal contribution, the closed-form BLUE weight, the asynchronous Gauss–Markov theorem, and the Cram&eacute;r–Rao identity at the independence point — are mechanically verified against a five-field structural axiomatisation of the cross-product moment relations. Five Lean modules, zero remaining <code>sorry</code> statements. The structural-axiomatisation pattern is, to my knowledge, among the first applications of this design to applied statistics in Lean, and the verification establishes the algebraic content of the central theorems as machine-checked given the moment-relation axioms.</p>
 <p class="links"><a href="https://github.com/ChubbyFaceEuler/Paper_2026">github.com/ChubbyFaceEuler/Paper_2026</a></p>
 </div>
 
 <div class="item">
+<h3>2026 paper (in preparation)</h3>
+<p><em>Optimal weighted Zhou–Hayashi–Yoshida estimators for asynchronous covariance.</em> A finite-sample BLUE characterisation for the integrated-covariance estimator class on asynchronously-observed bivariate semimartingales, with closed-form optimal weights, a Cram&eacute;r–Rao identity at the independence point, and a two-step feasible construction. The variance bound is exact in finite samples, conditional on the realised sampling pattern, and does not assume a parametric arrival model. Target venue: <em>Journal of Financial Econometrics</em>. arXiv link to follow.</p>
+<p class="links"><a href="theorems_summary.pdf">Theorems summary (2&nbsp;pp)</a> &middot; <a href="thesis_overview_2026_v12.pdf">Retrospective overview (8&nbsp;pp)</a></p>
+</div>
+
+<div class="item">
 <h3>2016 DPhil thesis</h3>
-<p><em>Correlation methods in the statistical analysis of financial trading data.</em> University of Oxford. The thesis established the exact finite-sample variance of the extended Zhou&ndash;Hayashi&ndash;Yoshida estimator class, completing a finite-sample result that the asymptotic literature had left open.</p>
+<p><em>Correlation methods in the statistical analysis of financial trading data.</em> University of Oxford. Supervised by Peter Clifford and Brian Ripley. The thesis established the exact finite-sample variance of the extended Zhou–Hayashi–Yoshida estimator class, closing a finite-sample question that the asymptotic literature had left open.</p>
 <p class="links"><a href="https://ora.ox.ac.uk/objects/uuid:e0279f41-c83f-4514-bb69-f49bb4159822">Oxford Research Archive</a></p>
 </div>
 </section>
 
-<section id="education">
-<h2>Education</h2>
-<p>BA in Mathematics and Computer Science, St Hugh's College, University of Oxford.</p>
-<p>MSc in Applied Statistics, St Hugh's College, University of Oxford. Supervisor: Brian Ripley.</p>
-<p>DPhil in Statistics, Lady Margaret Hall, University of Oxford. Supervisors: Peter Clifford and Brian Ripley.</p>
+<section id="writing">
+<h2>Writing and talks</h2>
+<p>This section is intentionally empty for now. Pieces will appear here as they're written.</p>
 </section>
 
-<section id="background">
-<h2>Background</h2>
-<p>I stumbled upon these problems on a trading desk at a top investment bank, which also sponsored my research. Volatility, asynchronous correlation, and lead-lag looked like three different questions at the time; they turned out to share the same mathematical structure, and that structure has been worth decades of work. I currently live in Silicon Valley, still working on problems that no one really understands yet.</p>
+<section id="about-background">
+<h2>About</h2>
+<p>I stumbled on these problems on a trading desk at a top investment bank, which also sponsored my doctorate. Volatility, asynchronous correlation, and lead-lag looked like three different questions at the time; they turned out to share the same mathematical structure, and that structure has been worth decades of work to understand carefully. I currently live in Silicon Valley, still working on problems that no one really understands yet.</p>
+<p>The pacing of independent research is unusual. The 2016 thesis sat largely unpublished for nearly a decade while the trading-desk work paid for the time to think about it; the 2026 paper is the result of that thinking, returned to and finished without external deadlines. The Lean formalisation came out of a parallel interest in formal verification as a methodology for making applied statistical claims auditable in a way the field doesn't yet take for granted.</p>
 </section>
 
-<section id="contact">
-<h2>Contact</h2>
+<section id="availability">
+<h2>Availability</h2>
+<p>Based in Silicon Valley, with regular access to the Stanford and Berkeley campuses, San Francisco, and the Peninsula. I'm open to research collaborations, visiting positions, and conversations with researchers working in adjacent areas — finite-sample uncertainty quantification, distribution-free inference, formal methods for applied statistics. Bay Area coffees welcome; email is the best way to reach me.</p>
 <p><a href="mailto:yang.maths@gmail.com">yang.maths@gmail.com</a></p>
 </section>
 
